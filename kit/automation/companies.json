@@ -1,0 +1,52 @@
+{
+ "_help": "Company job boards searched by `job_boards.py companies`. Key = board name in the careers URL (job-boards.greenhouse.io/<key>, jobs.lever.co/<key>, jobs.ashbyhq.com/<key>), value = company name for the tracker.",
+ "greenhouse": {
+  "anthropic": "Anthropic",
+  "cleo": "Cleo",
+  "gocardless": "GoCardless",
+  "graphcore": "Graphcore",
+  "helsing": "Helsing",
+  "isomorphiclabs": "Isomorphic Labs",
+  "mindfoundry": "Mind Foundry",
+  "monzo": "Monzo",
+  "physicsx": "PhysicsX",
+  "polyai": "PolyAI",
+  "speechmatics": "Speechmatics",
+  "stabilityai": "Stability AI",
+  "tide": "Tide",
+  "wise": "Wise"
+ },
+ "lever": {
+  "apolloresearch": "Apollo Research",
+  "healx": "Healx"
+ },
+ "ashby": {
+  "causaly": "Causaly",
+  "cohere": "Cohere",
+  "deliveroo": "Deliveroo",
+  "elevenlabs": "ElevenLabs",
+  "encord": "Encord",
+  "faculty": "Faculty",
+  "fluidstack": "Fluidstack",
+  "granola": "Granola",
+  "improbable": "Improbable",
+  "latentlabs": "Latent Labs",
+  "lindus": "Lindus Health",
+  "marshmallow": "Marshmallow",
+  "metaview": "Metaview",
+  "motorway": "Motorway",
+  "multiverse": "Multiverse",
+  "openai": "OpenAI",
+  "owkin": "Owkin",
+  "perplexity": "Perplexity",
+  "poolside": "Poolside",
+  "quantexa": "Quantexa",
+  "relationrx": "Relation Therapeutics",
+  "synthesia": "Synthesia",
+  "tldraw": "tldraw",
+  "tractable": "Tractable",
+  "wayve": "Wayve",
+  "wordsmith": "Wordsmith AI",
+  "zego": "Zego"
+ }
+}

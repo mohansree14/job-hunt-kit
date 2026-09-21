@@ -1,0 +1,26 @@
+{
+ "_help": "Fill every field before running setup.py. This file is the only place your contact details live; the CV builder, tracker and skills all read it.",
+ "name": "Your Name",
+ "phone": "+44 7000 000000",
+ "cv_email": "you@example.com",
+ "inbox_email": "you@gmail.com",
+ "home_location": "Town, County",
+ "cv_location_default": "County, UK",
+ "links": [
+  {"label": "LinkedIn: linkedin.com/in/you", "url": "https://www.linkedin.com/in/you/"},
+  {"label": "GitHub: github.com/you", "url": "https://github.com/you"}
+ ],
+ "relocation": "Open to relocating anywhere in the UK",
+ "right_to_work": "EDIT ME, e.g. 'British citizen' or 'Graduate Route visa valid to 2028, no sponsorship needed'. Used on forms and emails only, never on the CV.",
+ "notice_period": "1 month",
+ "cv_job_title": "Your exact current job title from your contract",
+ "search_queries": [
+  "AI Engineer", "Machine Learning Engineer", "Junior Machine Learning Engineer",
+  "Graduate Machine Learning Engineer", "Data Scientist machine learning", "LLM Engineer generative AI",
+  "AI Engineer (remote)", "Machine Learning Engineer (London)"
+ ],
+ "skip_roles": "Microsoft Copilot/Power Platform, IT admin, sales, teaching-only, and senior/lead/staff/principal roles",
+ "max_cvs_per_run": 5,
+ "follow_up_days": 7,
+ "signature": "Your Name\n+44 7000 000000\ngithub.com/you"
+}

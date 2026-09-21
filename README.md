@@ -1,7 +1,8 @@
 # Job Hunt Kit
 
 A job-hunting assistant plugin for **Claude Code**, built for the **UK** market. **Approved users only:**
-it works only for email addresses the owner has approved. You sign in once with a code sent to your email.
+it works only for email addresses the owner has approved. You sign in once with a code sent to your
+email, which sends the owner an access request; you can start as soon as they approve it.
 
 - **Finds jobs** on Indeed, Adzuna, Reed and the careers pages of companies you choose.
 - **Checks fit honestly** against your real background and says "skip" when a role isn't right.
@@ -15,7 +16,7 @@ it works only for email addresses the owner has approved. You sign in once with 
 Your data (tracker, CVs, emails) stays on your computer and in your own accounts. The owner can't see it.
 
 ## Before you start
-1. Ask the owner to approve **your email address**.
+1. Get the **job-hunt-kit zip** from the owner.
 2. Install:
    - **Claude Code**, with a Claude account: https://claude.com/claude-code
    - **Python 3.10+**, then `python -m pip install openpyxl pdfplumber`
@@ -31,21 +32,25 @@ Your data (tracker, CVs, emails) stays on your computer and in your own accounts
    setx REED_API_KEY "..."
    ```
 
-## Install (inside Claude Code)
-```
-/plugin marketplace add mohansree14/job-hunt-kit
-/plugin install jobkit@job-hunt-kit
-```
-Restart Claude Code, then type **`/jobkit`**. The first time, it asks for your email and sends you a
-6-digit sign-in code (check spam). Then it creates your folder
-(`Documents\JobHunt`) and walks you through filling in:
-- `profile\profile.json`: name, contact, right to work, notice period, search terms
-- `profile\cv-facts.md`: **the most important file**. Your education, jobs, projects, the skills you
-  really have and the ones you don't. The kit will only ever claim what's written here.
-- `profile\cv_base.py`: the fixed parts of your CV (job headers, education, achievements)
+## Install
+1. Unzip it somewhere permanent, e.g. `C:\Tools\job-hunt-kit` (don't delete the folder afterwards).
+2. In Claude Code:
+   ```
+   /plugin marketplace add C:\Tools\job-hunt-kit
+   /plugin install jobkit@job-hunt-kit
+   ```
+3. Restart Claude Code and type **`/jobkit`**. It asks for your email and name, and sends you a
+   6-digit code (check spam). After you enter it, **an access request goes to the owner**.
+4. Once the owner approves you, type `/jobkit` again. It creates your folder (`Documents\JobHunt`)
+   and walks you through filling in:
+   - `profile\profile.json`: name, contact, right to work, notice period, search terms
+   - `profile\cv-facts.md`: **the most important file**. Your education, jobs, projects, the skills you
+     really have and the ones you don't. The kit will only ever claim what's written here.
+   - `profile\cv_base.py`: the fixed parts of your CV (job headers, education, achievements)
 
-Updates arrive automatically when the owner publishes them (or run `/plugin marketplace update job-hunt-kit`).
-Your own files are never overwritten by an update.
+**Updates:** when the owner sends a new zip, unzip it over the same folder, then in Claude Code run
+`/plugin marketplace update job-hunt-kit` and restart. Your own files (in `Documents\JobHunt`) are never
+touched by an update.
 
 ## Using it
 | You say | It does |
@@ -68,17 +73,25 @@ Your own files are never overwritten by an update.
 ---
 
 ## For the owner: who can use it
-Approvals live in the Supabase project **job-hunt-kit**, table `approved_emails`.
-- **Approve someone:** Supabase dashboard → Table Editor → `approved_emails` → Insert row → their email
-  in lower case. Or tell Claude: "approve friend@example.com".
-- **Remove someone:** set `active` to false (keeps a record) or delete the row. Their copy stops working
-  by the next day (a successful check is cached for one day). Or tell Claude: "remove friend@example.com".
-- **See who has access:** the `approved_emails` table, or tell Claude: "who has access".
-- **Sharing on:** if an approved person gives the plugin to someone else, it won't work for them: each
-  person must sign in with their own email, and that email must be on your list.
+The code stays in the private GitHub repo; friends get a zip. Approvals live in the Supabase project
+**job-hunt-kit**: `access_requests` (who asked) and `approved_emails` (who's allowed).
+
+Just tell Claude:
+- **"any access requests?"**: lists pending requests with name, email and date.
+- **"approve friend@example.com"** / **"reject friend@example.com"**.
+- **"remove friend@example.com"**: their copy stops working by the next day (a successful check is
+  cached for one day). If they sign in again, it comes back to you as a new request.
+- **"who has access"**.
+
+Or do it by hand in the Supabase dashboard → Table Editor: add the email (lower case) to
+`approved_emails` and set the request's `status` to `approved`; to remove, set `active` to false.
+
+- **Sharing on:** if someone passes the zip on, it still won't work for the new person until you approve
+  their own email; their sign-in just shows up as a request.
+- **Make a new zip:** bump `version` in `.claude-plugin/plugin.json`, commit, then
+  `git archive --format=zip -o job-hunt-kit-<version>.zip HEAD`.
 - **Keep the project awake:** free Supabase projects pause after about a week with no use. If nobody
   uses the kit for a week, sign-ins fail until you press *Restore* in the Supabase dashboard.
-- **Publish an update:** change the files, bump `version` in `.claude-plugin/plugin.json`, commit and push.
 
 Limit to know about: the check is in plain Python, so a programmer could edit it out of their own
 copy. It stops normal sharing, not a determined developer, so only approve people you trust.

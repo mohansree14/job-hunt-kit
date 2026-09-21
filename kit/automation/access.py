@@ -1,12 +1,14 @@
 """Approval check. The kit only works for email addresses the owner has approved.
 
   python access.py login you@example.com          email a 6-digit sign-in code
-  python access.py verify you@example.com 123456  finish signing in (the session is saved on this computer)
+  python access.py verify you@example.com 123456 ["Your Name"]
+                                                  finish signing in (the session is saved on this computer)
   python access.py                                check approval
   python access.py logout
 
 Approved emails live in the owner's Supabase table public.approved_emails; users can only ask
-"am I approved?" through the is_approved() function. Every script calls check() before doing anything.
+"am I approved?" through is_approved(). A signed-in user who isn't approved is added to the owner's
+access_requests table through request_access(), for the owner to approve or reject. Every script calls check() before doing anything.
 A successful check is cached for the rest of the day, so a removal takes effect by the next day.
 """
 import json, sys, urllib.error, urllib.request
@@ -51,12 +53,12 @@ def login(email):
     print(f"CODE SENT to {email}. Check the inbox (and spam), then run: python access.py verify {email} <code>")
 
 
-def verify(email, code):
+def verify(email, code, name=""):
     try:
         r = call("/auth/v1/verify", {"type": "email", "email": email.strip().lower(), "token": code.strip()})
     except urllib.error.HTTPError:
         sys.exit("That code is wrong or expired. Run `python access.py login <email>` for a new one.")
-    save({"email": email.strip().lower(), "refresh_token": r["refresh_token"]})
+    save({"email": email.strip().lower(), "name": name.strip(), "refresh_token": r["refresh_token"]})
     check()
     print(f"SIGNED IN as {email} - access OK")
 
@@ -72,6 +74,7 @@ def check():
         s["refresh_token"] = t["refresh_token"]  # refresh tokens rotate: keep the new one
         save(s)
         ok = call("/rest/v1/rpc/is_approved", {}, t["access_token"])
+        status = None if ok is True else call("/rest/v1/rpc/request_access", {"p_name": s.get("name") or None}, t["access_token"])
     except urllib.error.HTTPError as e:
         if e.code in (400, 401, 403):
             SESSION.unlink(missing_ok=True)
@@ -79,8 +82,11 @@ def check():
         denied(f"the approval server returned an error ({e.code}). Try again later or tell the owner.")
     except (urllib.error.URLError, TimeoutError):
         denied("could not reach the approval server (check your internet connection, or tell the owner).")
-    if ok is not True:
-        denied(f"{s['email']} is not approved (or was removed). Ask the owner to approve this email.")
+    if status == "rejected":
+        denied(f"the owner has declined access for {s['email']}.")
+    if ok is not True and status != "approved":
+        denied(f"REQUEST SENT. {s['email']} is waiting for the owner's approval. "
+               "Try again once they've approved it (nothing else to do meanwhile).")
     s["ok_on"] = date.today().isoformat()
     save(s)
 
@@ -89,8 +95,8 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if args[:1] == ["login"] and len(args) == 2:
         login(args[1])
-    elif args[:1] == ["verify"] and len(args) == 3:
-        verify(args[1], args[2])
+    elif args[:1] == ["verify"] and len(args) in (3, 4):
+        verify(*args[1:])
     elif args == ["logout"]:
         SESSION.unlink(missing_ok=True)
         print("signed out")

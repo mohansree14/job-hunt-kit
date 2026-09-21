@@ -1,7 +1,7 @@
 """Setup and update: python setup.py [data folder]
 
 Run by the jobkit skill at the start of each session. It:
-  1. checks this GitHub account is approved by the owner (automation/access.py),
+  1. checks the signed-in email is approved by the owner (automation/access.py),
   2. copies the latest scripts from the plugin into the user's data folder (their own files are never
      overwritten), and remembers the folder in ~/.jobkit.json,
   3. creates an empty tracker and reports anything still to set up.

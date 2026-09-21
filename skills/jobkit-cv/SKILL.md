@@ -8,7 +8,7 @@ description: Tailor the user's CV to a specific job description, or assess wheth
 Produce an honest, one-page, ATS-clean CV tailored to a specific role. Never fabricate.
 
 **First**, if the `jobkit` setup hasn't run this session, run `python "<this skill's base directory>/../../kit/setup.py"`.
-On **ACCESS DENIED**, stop: the kit only works for GitHub accounts its owner has approved. Otherwise it
+On **ACCESS DENIED**, follow the sign-in / stop rules in the `jobkit` skill. Otherwise it
 prints `DATA FOLDER: <path>`; all paths below are inside it.
 
 **Read first, every time:** `profile\cv-facts.md` (the only source of facts about the user),

@@ -7,9 +7,12 @@ description: Run and manage a UK job hunt — the tracker (tracker.xlsx), job se
 
 ## Start of every session (before anything else)
 Run `python "<this skill's base directory>/../../kit/setup.py"` (quote the path).
-- **ACCESS DENIED** → stop. Tell the user the kit only works for GitHub accounts its owner has approved,
-  and that they should ask the owner to add their GitHub account, then run `gh auth login`. Do not try to
-  work around the check or do any of the kit's jobs by other means.
+- **ACCESS DENIED ... NOT SIGNED IN** → sign them in: ask for their email address, run
+  `python "<this skill's base directory>/../../kit/automation/access.py" login <email>`, ask them for the
+  6-digit code from that email, run `... access.py verify <email> <code>`, then run setup.py again.
+- **Any other ACCESS DENIED** (not approved, removed, server unreachable) → stop. Tell them the kit only
+  works for email addresses its owner has approved, and to contact the owner. Do not try to work around
+  the check or do any of the kit's jobs by other means.
 - Otherwise it prints `DATA FOLDER: <path>`. **Every path below is inside that folder.** It also lists
   anything still to set up (TO DO); help the user with those first. On first use, the folder is created
   from templates; walk them through filling `profile\profile.json`, `profile\cv-facts.md` and

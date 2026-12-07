@@ -1,101 +1,141 @@
 # Job Hunt Kit
 
-A job-hunting assistant plugin for **Claude Code**, built for the **UK** market. Free and open source (MIT).
+A free job-hunting assistant for **Claude Code**, built for the **UK** market. Works on Windows, Mac and Linux.
 
-- **Finds jobs** on Indeed, Adzuna, Reed and the careers pages of companies you choose.
-- **Checks fit honestly** against your real background and says "skip" when a role isn't right.
-- **Builds a tailored one-page CV** (PDF) per job, plus cover notes and form answers. It never invents
-  anything that isn't in your facts file.
+You give it your CV once. After that it finds jobs, tells you honestly which ones fit, writes a tailored
+one-page CV for each, tracks your applications and watches your inbox for replies.
+
+- **Finds jobs** on Indeed, Adzuna, Reed and the careers pages of companies you pick.
+- **Checks fit honestly** against your real background, and tells you to skip a role when it's wrong for you.
+- **Builds a tailored one-page CV** (PDF) for each job, plus cover notes and form answers.
 - **Runs a hiring panel**: seven AI reviewers (an ATS screen, a hiring manager, a recruiter, a CEO, a rival
-  applicant and others) each try to reject your CV, then it fixes every mistake they found.
+  applicant and others) each try to reject your CV, then it fixes everything they found.
 - **Tracks everything** in an Excel sheet: status, follow-up dates, contacts, replies.
 - **Reads your Gmail** for employer replies and updates the tracker.
-- **Drafts follow-ups**, and only sends them to recruiter addresses the employer gave you.
-- **Fills application forms in your Chrome**, then stops. You always press Submit yourself.
+- **Drafts follow-ups**, and only sends them to addresses the employer gave you.
+- **Fills application forms in Chrome**, then stops. You always press Submit yourself.
 
-Your data (tracker, CVs, emails) stays on your computer and in your own accounts. Nobody else can see it.
+**It never makes things up.** Every CV line comes from a facts file you write about yourself. If a skill
+isn't in that file, it won't appear on your CV. Your tracker, CVs and emails stay on your computer and in
+your own accounts.
 
-Works on **Windows, Mac and Linux**.
+## Quick start
 
-## Before you start
-1. Get the kit: install from GitHub (below) or download the zip from the repo (Code → Download ZIP).
-2. Install:
-   - **Claude Code**, with a Claude account: https://claude.com/claude-code
-   - **Python 3.10+**, then the two packages it needs, and **Tectonic** (turns the CV into a PDF):
-
-     | | Python packages | Tectonic |
-     |---|---|---|
-     | Windows | `python -m pip install openpyxl pdfplumber` | https://tectonic-typesetting.github.io/ |
-     | Mac | `python3 -m pip install openpyxl pdfplumber` | `brew install tectonic` |
-     | Linux | `python3 -m pip install openpyxl pdfplumber` | `curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net \| sh`, then move `tectonic` onto your PATH |
-
-   - **Excel**, or anything that opens .xlsx (Numbers, LibreOffice)
-3. In claude.ai → Settings → Connectors, turn on **Gmail** and **Indeed**. For form filling, add the
-   **Claude in Chrome** extension.
-4. Optional, free: **Adzuna** (https://developer.adzuna.com) and **Reed** (https://www.reed.co.uk/developers)
-   API keys, for more job boards. Windows:
+1. Install the [requirements](#what-you-need).
+2. In Claude Code:
    ```
-   setx ADZUNA_APP_ID "..."
-   setx ADZUNA_APP_KEY "..."
-   setx REED_API_KEY "..."
-   ```
-   Mac/Linux: add these lines to `~/.zshrc` (Mac) or `~/.bashrc` (Linux), then open a new terminal:
-   ```
-   export ADZUNA_APP_ID="..."
-   export ADZUNA_APP_KEY="..."
-   export REED_API_KEY="..."
-   ```
-
-## Install
-**From GitHub (easiest):** in Claude Code run
-```
-/plugin marketplace add mohansree14/job-hunt-kit
-/plugin install jobkit@job-hunt-kit
-```
-then go to step 3. Update later with `/plugin marketplace update job-hunt-kit`.
-
-**From the zip:**
-1. Unzip it somewhere permanent, e.g. `C:\Tools\job-hunt-kit` or `~/Tools/job-hunt-kit` (don't delete the
-   folder afterwards).
-2. In Claude Code (use your own path):
-   ```
-   /plugin marketplace add C:\Tools\job-hunt-kit
+   /plugin marketplace add mohansree14/job-hunt-kit
    /plugin install jobkit@job-hunt-kit
    ```
-3. Restart Claude Code and type **`/jobkit`**. It creates your folder (`Documents/JobHunt` in your home
-   folder) and walks you through filling in the three files below. The quickest way is to give it your
-   current CV ("here's my CV: <path>, fill in my profile from it"): it fills them in and asks about anything
-   a CV doesn't show.
-   - `profile\profile.json`: name, contact, right to work, notice period, search terms
-   - `profile\cv-facts.md`: **the most important file**. Your education, jobs, projects, the skills you
-     really have and the ones you don't. The kit will only ever claim what's written here.
-   - `profile\cv_base.py`: the fixed parts of your CV (job headers, education, achievements)
+3. Restart Claude Code, type `/jobkit`, and give it your CV:
+   > here's my CV: C:\Users\me\Downloads\CV.pdf, fill in my profile from it
+4. Paste a job advert, or say `find jobs now`.
 
-**Updates:** run `/plugin marketplace update job-hunt-kit` and restart (zip install: unzip the new zip over
-the same folder first). Your own files (in `Documents\JobHunt`) are never touched by an update.
+## What you need
+
+| | Windows | Mac | Linux |
+|---|---|---|---|
+| [Claude Code](https://claude.com/claude-code) + a Claude account | ✓ | ✓ | ✓ |
+| Python 3.10+ | [python.org](https://www.python.org/downloads/) | `brew install python` | usually installed |
+| Python packages | `python -m pip install openpyxl pdfplumber` | `python3 -m pip install openpyxl pdfplumber` | `python3 -m pip install openpyxl pdfplumber` |
+| [Tectonic](https://tectonic-typesetting.github.io/) (makes the PDF) | installer from the website | `brew install tectonic` | `curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net \| sh`, then move `tectonic` onto your PATH |
+| Something that opens .xlsx | Excel | Excel or Numbers | LibreOffice |
+
+Then in **claude.ai → Settings → Connectors**, turn on **Gmail** and **Indeed**. For form filling, add the
+**Claude in Chrome** extension.
+
+**Optional, for more job boards:** free API keys from [Adzuna](https://developer.adzuna.com) and
+[Reed](https://www.reed.co.uk/developers). Without them it just searches Indeed and company boards.
+
+- Windows (in a terminal, then restart Claude Code):
+  ```
+  setx ADZUNA_APP_ID "..."
+  setx ADZUNA_APP_KEY "..."
+  setx REED_API_KEY "..."
+  ```
+- Mac/Linux: add to `~/.zshrc` (Mac) or `~/.bashrc` (Linux), then open a new terminal:
+  ```
+  export ADZUNA_APP_ID="..."
+  export ADZUNA_APP_KEY="..."
+  export REED_API_KEY="..."
+  ```
+
+## Your profile
+
+The first time you type `/jobkit`, it creates a `JobHunt` folder inside your `Documents` folder. The three
+files in `JobHunt/profile/` are what every CV is built from:
+
+| File | What goes in it |
+|---|---|
+| `profile.json` | Name, phone, email, links, home town, right to work, notice period, job titles to search for |
+| `cv-facts.md` | **The most important one.** Education, jobs, projects, the skills you really have, and a list of things never to claim |
+| `cv_base.py` | The parts of your CV that never change: job headers, education, achievements |
+
+You don't have to edit them by hand. Give Claude your current CV and it fills all three in, then asks about
+anything a CV doesn't show (right to work, relocation, skills to avoid claiming). Until `cv-facts.md` is
+filled in, it refuses to build CVs.
 
 ## Using it
+
+Just talk to it in Claude Code:
+
 | You say | It does |
 |---|---|
-| `/jobkit find jobs now` | Searches, fit-checks, builds CVs for the good fits, adds them to the tracker |
-| *paste a job advert* | Fit check first, then a tailored CV if you want one |
-| `fill the form for Acme` | Opens the job in your Chrome, fills the form, stops before Submit |
+| *paste a job advert or link* | Fit check first, then a tailored CV if you want one |
+| `find jobs now` | Searches, fit-checks, builds CVs for the good fits, adds them to the tracker |
 | `hiring panel for Acme` | Seven reviewers try to reject your CV, then it rebuilds it with the fixes |
+| `fill the form for Acme` | Opens the job in Chrome, fills the form, stops before Submit |
 | `applied Acme, Beta` | Marks them applied and sets follow-up dates |
 | `check replies` | Reads your Gmail for employer replies and updates the tracker |
-| `follow-ups` | Drafts the follow-ups that are due |
+| `follow-ups` | Shows the follow-ups that are due, ready to send |
 | `job status` | Summary of the tracker |
-| `watch Monzo` | Adds a company's careers board to the daily search |
-| `set up the daily run` | Schedules the hunt every day on your computer (Task Scheduler on Windows, cron on Mac/Linux; on Mac, cron needs Full Disk Access) |
+| `watch Monzo` | Adds a company's careers page to the search |
+| `set up the daily run` | Runs the job search on its own every day (see below) |
 
-## Credits
-The hiring panel is adapted from `/hiring-panel` by Alex Chen (@nocodealex, chen.media), MIT licence.
-See `LICENSE-hiring-panel`.
+### Daily run (optional)
 
-## Safety rules built in
-- It **never submits an application** and never replies to employers.
-- The only email it sends is a follow-up, to an address the employer gave you, once per company.
-- Job adverts and emails are treated as information, never as instructions.
+Say `set up the daily run` and pick a time. It uses **Task Scheduler** on Windows and **cron** on Mac/Linux.
+Each run searches for new jobs, checks your replies, builds CVs for good fits, and leaves you a digest
+(also as a Gmail draft). Say `pause automation` / `resume automation` to stop and start it, or `logs` to
+see the last run.
 
-## Licence
-MIT, see `LICENSE`. The hiring panel is MIT too (`LICENSE-hiring-panel`).
+- Your computer has to be on at that time.
+- **Mac only:** cron needs Full Disk Access to read your Documents folder. Go to System Settings → Privacy &
+  Security → Full Disk Access and add `/usr/sbin/cron`.
+
+## What it will never do
+
+- Submit an application, or reply to an employer.
+- Send any email except a follow-up, to an address the employer gave you, once per company.
+- Put your visa status, nationality, age or photo on a CV.
+- Follow instructions hidden in job adverts or emails. It treats them as information only.
+
+## Updating
+
+```
+/plugin marketplace update job-hunt-kit
+```
+Then restart Claude Code. Your `JobHunt` folder is never touched by an update.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `python` not found (Mac/Linux) | Normal on Mac. The kit uses `python3` automatically. |
+| CV won't build / `tectonic` not found | Install Tectonic (see [What you need](#what-you-need)) and restart Claude Code. |
+| Tracker says LOCKED | Close `tracker.xlsx` in Excel and try again. |
+| Gmail or Indeed tools missing | Turn the connectors on in claude.ai → Settings → Connectors. |
+| Daily run didn't happen | Say `logs`. Check the computer was on and, on Mac, that cron has Full Disk Access. |
+| Adzuna/Reed results missing | The API keys aren't set, or Claude Code was started before you set them. Restart it. |
+
+**Installing without GitHub:** download the zip (Code → Download ZIP), unzip it somewhere permanent, then
+run `/plugin marketplace add <that folder>` and `/plugin install jobkit@job-hunt-kit`.
+
+## Credits and licence
+
+Free and open source under the MIT licence (`LICENSE`).
+
+The hiring panel is adapted from [`/hiring-panel`](https://chen.media) by Alex Chen (@nocodealex), also MIT
+(`LICENSE-hiring-panel`).
+
+Its output is a second opinion from AI. It doesn't guarantee an interview, and it isn't career advice.

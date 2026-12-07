@@ -18,7 +18,7 @@ email, which sends the owner an access request; you can start as soon as they ap
 Your data (tracker, CVs, emails) stays on your computer and in your own accounts. The owner can't see it.
 
 ## Before you start
-1. Get the **job-hunt-kit zip** from the owner.
+1. Get the kit: install from GitHub (below) or get the zip from the owner.
 2. Install:
    - **Claude Code**, with a Claude account: https://claude.com/claude-code
    - **Python 3.10+**, then `python -m pip install openpyxl pdfplumber`
@@ -35,6 +35,14 @@ Your data (tracker, CVs, emails) stays on your computer and in your own accounts
    ```
 
 ## Install
+**From GitHub (easiest):** in Claude Code run
+```
+/plugin marketplace add mohansree14/job-hunt-kit
+/plugin install jobkit@job-hunt-kit
+```
+then go to step 3. Update later with `/plugin marketplace update job-hunt-kit`.
+
+**From the zip:**
 1. Unzip it somewhere permanent, e.g. `C:\Tools\job-hunt-kit` (don't delete the folder afterwards).
 2. In Claude Code:
    ```

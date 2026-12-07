@@ -56,8 +56,6 @@ then go to step 3. Update later with `/plugin marketplace update job-hunt-kit`.
 
 **Updates:** run `/plugin marketplace update job-hunt-kit` and restart (zip install: unzip the new zip over
 the same folder first). Your own files (in `Documents\JobHunt`) are never touched by an update.
-`/plugin marketplace update job-hunt-kit` and restart. Your own files (in `Documents\JobHunt`) are never
-touched by an update.
 
 ## Using it
 | You say | It does |

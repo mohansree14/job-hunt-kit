@@ -5,5 +5,6 @@
   "author": {
     "name": "mohansree14"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
 }

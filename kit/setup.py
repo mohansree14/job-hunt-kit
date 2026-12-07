@@ -12,7 +12,7 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parent
 CONFIG = Path.home() / ".jobkit.json"
 CODE = ["automation/tracker.py", "automation/job_boards.py",
-        "automation/daily_job_hunt.md", "automation/fill_and_stop.md", "automation/run_daily.ps1",
+        "automation/daily_job_hunt.md", "automation/fill_and_stop.md", "automation/run_daily.ps1", "automation/run_daily.sh",
         "Applications/build_cvs.py"]
 USER_FILES = ["profile/profile.json", "profile/cv-facts.md", "profile/cv_base.py",
               "automation/companies.json", "Applications/Example/role.py"]

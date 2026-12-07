@@ -10,6 +10,9 @@ This one skill has three parts. Load the part you need from this skill's base di
 - **Fit checks, CVs, cover letters, recruiter emails, form answers**: read `cv.md`.
 - **Hiring panel** ("hiring panel", "review/roast my CV", "would this get rejected"): read `panel.md`.
 
+**Windows, Mac and Linux.** Paths here are written Windows-style; on Mac/Linux use `/`. If `python`
+isn't found (common on Mac), use `python3` everywhere this skill says `python`.
+
 ## Start of every session (before anything else)
 Run `python "<this skill's base directory>/../../kit/setup.py"` (quote the path).
 - It prints `DATA FOLDER: <path>`. **Every path below is inside that folder.** It also lists
@@ -27,7 +30,7 @@ The user's details are in `profile\profile.json`, their career facts in `profile
 | `automation\fill_and_stop.md` | Procedure for filling an application form in their Chrome and **stopping before Submit**. |
 | `automation\companies.json` | Company boards to watch. **"watch <company>"** → find its careers URL (job-boards.greenhouse.io/X, jobs.lever.co/X, jobs.ashbyhq.com/X), check the API returns its jobs and that they're the right company, then add it. |
 | `automation\daily_job_hunt.md` | Instructions for the unattended run (edit to change behaviour). |
-| `automation\run_daily.ps1` | Runner. Optional Task Scheduler task **"Job Hunt Kit"**: to set it up, register `powershell.exe -NoProfile -File "<data folder>\automation\run_daily.ps1"` daily at a time they choose. |
+| `automation\run_daily.ps1` / `run_daily.sh` | Runner for the unattended daily run (`.ps1` on Windows, `.sh` on Mac/Linux). **"set up the daily run"** at a time they choose → **Windows:** register Task Scheduler task **"Job Hunt Kit"** running `powershell.exe -NoProfile -File "<data folder>\automation\run_daily.ps1"` daily. **Mac/Linux:** add one line to their crontab, keeping their existing lines: `<min> <hour> * * * /bin/bash "<data folder>/automation/run_daily.sh" # jobkit`. On Mac, tell them cron needs **Full Disk Access** (System Settings → Privacy & Security → Full Disk Access → add `/usr/sbin/cron`) to read `~/Documents`. Either way, suggest one run by hand first to check `claude` is signed in. |
 | `automation\logs\`, `automation\runs\`, `digests\` | Run logs, row JSON per run, digests (also a Gmail draft to the profile's `inbox_email`). |
 | `Applications\<Company>\` | Tailored CV (`.tex`/`.pdf`), `role.py`, cover note, form answers. Build: `cd Applications && python build_cvs.py <slug>`. |
 
@@ -57,7 +60,7 @@ to that row's exact `Follow-up Email`, then update Follow-up Sent / Follow-up Da
 email: give the email text plus a <200-character LinkedIn note for the recorded contact.
 
 **"find jobs now" / "run job hunt"** → do steps 1–9 of `daily_job_hunt.md` interactively in this session
-(discussing roles as you go), or start `automation\run_daily.ps1` in the background if they prefer and
+(discussing roles as you go), or start the runner (`run_daily.ps1` / `run_daily.sh`) in the background if they prefer and
 report from the newest log and digest.
 
 **"fill the form for X" / "apply to X"** → follow `automation\fill_and_stop.md` exactly, with the
@@ -67,11 +70,12 @@ manual. Afterwards they say "applied X" and you set the status.
 **"answers for X: salary …, start …"** → update `Applications\<X>\Form_answers_<X>.txt` (replace NEEDS
 YOUR INPUT lines) and append to the row's Notes via `tracker.py update`.
 
-**"logs" / "did it run?"** → newest file in `automation\logs\` (tail) and
-`Get-ScheduledTask -TaskName "Job Hunt Kit" | Get-ScheduledTaskInfo`.
+**"logs" / "did it run?"** → newest file in `automation\logs\` (tail). Windows: also
+`Get-ScheduledTask -TaskName "Job Hunt Kit" | Get-ScheduledTaskInfo`. Mac/Linux: `crontab -l | grep jobkit`.
 
-**"pause automation" / "resume automation"** → `Disable-ScheduledTask -TaskName "Job Hunt Kit"` /
-`Enable-ScheduledTask ...`; confirm with Get-ScheduledTaskInfo.
+**"pause automation" / "resume automation"** → Windows: `Disable-ScheduledTask -TaskName "Job Hunt Kit"` /
+`Enable-ScheduledTask ...`, confirm with Get-ScheduledTaskInfo. Mac/Linux: comment out / uncomment only
+the `# jobkit` line in their crontab, confirm with `crontab -l`.
 
 **"got interview/rejected at X"** → `tracker.py update` Status + Response Status + Notes.
 

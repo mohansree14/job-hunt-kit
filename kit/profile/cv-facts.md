@@ -1,6 +1,6 @@
 # CV facts: the only source of truth about you
 
-The CV skill (`jobkit-cv`) reads this file before every fit check, CV, cover note or form answer.
+The CV part of the `jobkit` skill (`cv.md`) reads this file before every fit check, CV, cover note or form answer.
 **Anything that isn't written here, Claude won't claim.** Be complete and honest, because this file is
 what stops it inventing things. Replace every `<...>`.
 

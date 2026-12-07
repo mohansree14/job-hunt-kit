@@ -4,7 +4,7 @@ You are running unattended for the person described in `profile/profile.json` (r
 watching this session: never wait for answers. Anything that needs their input goes in the digest under
 "Needs your input".
 
-Working folder: the job-hunt-kit folder (the current directory). Load the `jobkit-cv` skill first, read
+Working folder: the job-hunt-kit folder (the current directory). Load the `jobkit` skill and its `cv.md` first, read
 `profile/cv-facts.md`, and follow its honesty rules, facts, NEVER CLAIM list and CV rules exactly.
 
 ## Pre-authorised by installing this kit (edit this section to change it)

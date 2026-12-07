@@ -8,6 +8,8 @@ email, which sends the owner an access request; you can start as soon as they ap
 - **Checks fit honestly** against your real background and says "skip" when a role isn't right.
 - **Builds a tailored one-page CV** (PDF) per job, plus cover notes and form answers. It never invents
   anything that isn't in your facts file.
+- **Runs a hiring panel**: seven AI reviewers (an ATS screen, a hiring manager, a recruiter, a CEO, a rival
+  applicant and others) each try to reject your CV, then it fixes every mistake they found.
 - **Tracks everything** in an Excel sheet: status, follow-up dates, contacts, replies.
 - **Reads your Gmail** for employer replies and updates the tracker.
 - **Drafts follow-ups**, and only sends them to recruiter addresses the employer gave you.
@@ -58,12 +60,17 @@ touched by an update.
 | `/jobkit find jobs now` | Searches, fit-checks, builds CVs for the good fits, adds them to the tracker |
 | *paste a job advert* | Fit check first, then a tailored CV if you want one |
 | `fill the form for Acme` | Opens the job in your Chrome, fills the form, stops before Submit |
+| `hiring panel for Acme` | Seven reviewers try to reject your CV, then it rebuilds it with the fixes |
 | `applied Acme, Beta` | Marks them applied and sets follow-up dates |
 | `check replies` | Reads your Gmail for employer replies and updates the tracker |
 | `follow-ups` | Drafts the follow-ups that are due |
 | `job status` | Summary of the tracker |
 | `watch Monzo` | Adds a company's careers board to the daily search |
 | `set up the daily run` | Schedules the hunt to run every day on your laptop |
+
+## Credits
+The hiring panel is adapted from `/hiring-panel` by Alex Chen (@nocodealex, chen.media), MIT licence.
+See `LICENSE-hiring-panel`.
 
 ## Safety rules built in
 - It **never submits an application** and never replies to employers.

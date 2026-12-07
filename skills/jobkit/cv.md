@@ -1,15 +1,8 @@
----
-name: jobkit-cv
-description: Tailor the user's CV to a specific job description, or assess whether a role is worth applying for, using only the facts in the job-hunt kit's profile/cv-facts.md. Use whenever a job description, advert or link is pasted and the user wants a fit check, a tailored CV, a cover letter, a recruiter email, a LinkedIn message, or application-form answers. Also trigger on "tailor my CV", "is this a good fit", "should I apply", "build CV for this role".
----
-
 # CV tailoring
 
 Produce an honest, one-page, ATS-clean CV tailored to a specific role. Never fabricate.
 
-**First**, if the `jobkit` setup hasn't run this session, run `python "<this skill's base directory>/../../kit/setup.py"`.
-On **ACCESS DENIED**, follow the sign-in / stop rules in the `jobkit` skill. Otherwise it
-prints `DATA FOLDER: <path>`; all paths below are inside it.
+(Setup and the access check have already run: see SKILL.md. All paths are inside the DATA FOLDER.)
 
 **Read first, every time:** `profile\cv-facts.md` (the only source of facts about the user),
 `profile\profile.json` (contact, location, right to work, notice, CV job title) and

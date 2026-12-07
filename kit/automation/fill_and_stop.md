@@ -17,9 +17,9 @@ They read it and press the button themselves. Never run this unattended.
 
 1. `python automation/tracker.py apply "<Company>" [role substring]`: the pack (job link, CV path, cover
    note, full form answers). If it reports 0 or several rows, ask which.
-   - `CV to attach` null → the CV was never built. Build it first (jobkit-cv skill); don't improvise.
+   - `CV to attach` null → the CV was never built. Build it first (jobkit skill, `cv.md`); don't improvise.
    - `Form answers` null → write them first, from the advert. Don't fill a form from the CV alone.
-2. Load the **`jobkit-cv`** skill. profile.json is the only source for name, email, phone, location
+2. Load the **`jobkit`** skill's `cv.md`. profile.json is the only source for name, email, phone, location
    and links; never retype them from memory.
 3. Load the **`claude-in-chrome`** skill and open `Job Link` in a new tab (their Chrome, so they stay
    logged in). If the advert is dead or closed, stop and say so.

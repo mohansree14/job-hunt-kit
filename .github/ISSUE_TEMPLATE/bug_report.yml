@@ -1,0 +1,26 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Don't paste your CV, profile, tracker or emails here. Issues are public.**"
+  - type: dropdown
+    id: os
+    attributes:
+      label: System
+      options: [Windows, Mac, Linux]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Kit version
+      description: From `.claude-plugin/plugin.json`, e.g. 2.2.0
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you said to Claude, what you expected, and what happened instead. Paste error messages.
+    validations:
+      required: true

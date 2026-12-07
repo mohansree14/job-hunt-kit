@@ -1,0 +1,11 @@
+name: Idea or feature request
+description: Suggest something new or better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do?
+      description: The problem it solves for your job hunt, and how you'd use it.
+    validations:
+      required: true

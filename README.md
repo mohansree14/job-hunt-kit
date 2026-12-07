@@ -131,6 +131,11 @@ Then restart Claude Code. Your `JobHunt` folder is never touched by an update.
 **Installing without GitHub:** download the zip (Code → Download ZIP), unzip it somewhere permanent, then
 run `/plugin marketplace add <that folder>` and `/plugin install jobkit@job-hunt-kit`.
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), or
+[open an issue](https://github.com/mohansree14/job-hunt-kit/issues/new/choose).
+
 ## Credits and licence
 
 Free and open source under the MIT licence (`LICENSE`).

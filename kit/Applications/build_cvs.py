@@ -94,9 +94,6 @@ def compile_and_check(slug, tex):
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(HERE.parent / "automation"))
-    import access
-    access.check()
     import runpy
     roles = {f.parent.name: runpy.run_path(str(f))["ROLE"] for f in HERE.glob("*/role.py")}
     wanted = sys.argv[1:] or list(roles)

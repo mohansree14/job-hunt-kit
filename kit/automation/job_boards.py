@@ -213,8 +213,6 @@ def selftest():
 
 
 if __name__ == "__main__":
-    import access
-    access.check()
     sys.stdout.reconfigure(encoding="utf-8")  # piped stdout on Windows is cp1252; adverts contain emoji
     args = sys.argv[1:]
     days = 2

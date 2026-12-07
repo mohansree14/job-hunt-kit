@@ -12,17 +12,7 @@ This one skill has three parts. Load the part you need from this skill's base di
 
 ## Start of every session (before anything else)
 Run `python "<this skill's base directory>/../../kit/setup.py"` (quote the path).
-- **ACCESS DENIED ... NOT SIGNED IN** → sign them in: ask for their email address and name, run
-  `python "<this skill's base directory>/../../kit/automation/access.py" login <email>`, ask them for the
-  6-digit code from that email (check spam), run `... access.py verify <email> <code> "<name>"`, then run
-  setup.py again.
-- **ACCESS DENIED ... REQUEST SENT** → tell them their access request has gone to the owner, and that
-  they can use the kit as soon as the owner approves it (they just try again later; no need to sign in
-  again). Stop there.
-- **Any other ACCESS DENIED** (declined, server unreachable) → stop. Tell them the kit only works for
-  email addresses its owner has approved, and to contact the owner. Do not try to work around the check
-  or do any of the kit's jobs by other means.
-- Otherwise it prints `DATA FOLDER: <path>`. **Every path below is inside that folder.** It also lists
+- It prints `DATA FOLDER: <path>`. **Every path below is inside that folder.** It also lists
   anything still to set up (TO DO); help the user with those first. On first use, the folder is created
   from templates; walk them through filling `profile\profile.json`, `profile\cv-facts.md` and
   `profile\cv_base.py`.

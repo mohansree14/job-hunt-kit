@@ -3,12 +3,12 @@
   "owner": {
     "name": "mohansree14"
   },
-  "description": "Job Hunt Kit: a private, approval-only Claude Code plugin for UK job hunting.",
+  "description": "Job Hunt Kit: a free, open-source Claude Code plugin for UK job hunting.",
   "plugins": [
     {
       "name": "jobkit",
       "source": "./",
-      "description": "UK job hunt assistant: search, fit checks, tailored CVs, tracker, Gmail replies, follow-ups. Approved users only."
+      "description": "UK job hunt assistant: search, fit checks, tailored CVs, hiring panel, tracker, Gmail replies, follow-ups."
     }
   ]
 }

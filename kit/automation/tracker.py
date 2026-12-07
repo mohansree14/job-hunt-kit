@@ -247,8 +247,6 @@ def due():
 
 
 if __name__ == "__main__":
-    import access
-    access.check()
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "init":
         init()

@@ -2,7 +2,7 @@
 
 Produce an honest, one-page, ATS-clean CV tailored to a specific role. Never fabricate.
 
-(Setup and the access check have already run: see SKILL.md. All paths are inside the DATA FOLDER.)
+(If setup hasn't run this session, run it first: see SKILL.md. All paths are inside the DATA FOLDER.)
 
 **Read first, every time:** `profile\cv-facts.md` (the only source of facts about the user),
 `profile\profile.json` (contact, location, right to work, notice, CV job title) and
